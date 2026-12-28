@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 
-function ListaUsuarios() {
-    const [users, setUsers] = useState([]);
+function ListaUsuarios({ users, setUsers }) {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -53,7 +52,7 @@ function ListaUsuarios() {
 
             {
                 !loading && !error && (
-                    <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
+                    <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 wrap-break-word'>
                         {users.map((user) =>
                             <div
                                 key={user.id}
@@ -62,7 +61,7 @@ function ListaUsuarios() {
                                     {user.name}
                                 </h3>
 
-                                <p className='text-sm text-gray-500' s>
+                                <p className='text-sm text-gray-500'>
                                     {user.email}
                                 </p>
                             </div>
